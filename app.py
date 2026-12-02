@@ -1,10 +1,10 @@
 from flask import *
 import pymysql
-
+from flask import CORS
 
 # below we create a flask based application
 app = Flask(__name__)
-
+CORS(app)
 
 # Below is the signup route
 @app.route("/api/signup", methods=["POST"])
@@ -16,10 +16,10 @@ def signup():
 
     # create a connection to the db
     connection = pymysql.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="shopbackendapi")
+        host="mysql-francisomenya.alwaysdata.net",
+        user="francisomenya",
+        password="modcom2026",
+        database="francisomenya_shopbackendapi")
 
     # create a cursor that enables you to execute sql query
     cursor = connection.cursor()
@@ -47,11 +47,10 @@ def signin():
 
     # connect to the db (DictCursor returns each row as a dictionary)
     connection = pymysql.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="shopbackendapi"
-    )
+            host="mysql-francisomenya.alwaysdata.net",
+            user="francisomenya",
+            password="modcom2026",
+            database="francisomenya_shopbackendapi")
     cursor = connection.cursor(pymysql.cursors.DictCursor)
 
     # look for a user with this email and password
@@ -104,7 +103,11 @@ def addproduct():
     product_photo.save(os.path.join(UPLOAD_FOLDER, filename))
 
     # create a connection to the db
-    connection = pymysql.connect(host="localhost", user="root", password="", database="shopbackendapi")
+    connection = pymysql.connect(
+            host="mysql-francisomenya.alwaysdata.net",
+            user="francisomenya",
+            password="modcom2026",
+            database="francisomenya_shopbackendapi")
     cursor = connection.cursor()
 
     sql = "insert into product_details(product_name, product_description, product_cost, product_photo) values (%s, %s, %s, %s)"
@@ -121,12 +124,10 @@ def addproduct():
 def getproducts():
     # connect to the db (DictCursor returns each row as a key-value dictionary)
     connection = pymysql.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="shopbackendapi",
-        cursorclass=pymysql.cursors.DictCursor,
-    )
+            host="mysql-francisomenya.alwaysdata.net",
+            user="francisomenya",
+            password="modcom2026",
+            database="francisomenya_shopbackendapi")
     cursor = connection.cursor()
 
     cursor.execute("select * from product_details")
@@ -210,5 +211,5 @@ def mpesa_payment():
 
 
 
-app.run(debug=True)
+# app.run(debug=True)
 # run the application
